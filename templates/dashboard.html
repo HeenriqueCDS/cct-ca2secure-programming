@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Globex Secure App{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p class="lead">Your secure dashboard</p>
+
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Account Info</h3>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Member Since:</strong> {{ user.created_at.strftime('%Y-%m-%d') }}</p>
+            {% if user.last_login %}
+            <p><strong>Last Login:</strong> {{ user.last_login.strftime('%Y-%m-%d %H:%M') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="stat-card">
+            <h3>Security Status</h3>
+            <p><strong>Failed Login Attempts:</strong> {{ user.failed_login_attempts }}</p>
+            <p><strong>Account Status:</strong> 
+                {% if user.is_locked %}
+                    <span class="status-locked">🔒 Locked</span>
+                {% else %}
+                    <span class="status-active">✓ Active</span>
+                {% endif %}
+            </p>
+            <p><strong>Encrypted Data Items:</strong> {{ sensitive_data|length }}</p>
+        </div>
+    </div>
+
+    <div class="sensitive-data-section">
+        <h2>Your Encrypted Data</h2>
+        <p>All data below is encrypted at rest using Fernet (AES-128-CBC)</p>
+
+        {% if sensitive_data %}
+        <div class="data-grid">
+            {% for item in sensitive_data %}
+            <div class="data-card">
+                <h3>{{ item.type }}</h3>
+                <p class="data-value">{{ item.value }}</p>
+                <small>Added: {{ item.created.strftime('%Y-%m-%d %H:%M') }}</small>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No encrypted data stored yet.</p>
+            <a href="{{ url_for('add_sensitive_data') }}" class="btn btn-primary">Add Sensitive Data</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="actions">
+        <a href="{{ url_for('add_sensitive_data') }}" class="btn btn-primary">Add New Data</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+    </div>
+</div>
+{% endblock %}

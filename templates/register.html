@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Globex Secure App{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Create Account</h1>
+    <p>Register for a secure account with Globex</p>
+
+    <form method="POST" action="{{ url_for('register') }}" class="secure-form">
+        {{ form.hidden_tag() }}  {# CSRF Token - Critical for security #}
+        
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(class="form-control", placeholder="Enter username") }}
+            {% if form.username.errors %}
+                <div class="error-messages">
+                    {% for error in form.username.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <small class="form-help">3-20 characters, start with letter, alphanumeric and underscores only</small>
+        </div>
+
+        <div class="form-group">
+            {{ form.email.label }}
+            {{ form.email(class="form-control", placeholder="Enter email address") }}
+            {% if form.email.errors %}
+                <div class="error-messages">
+                    {% for error in form.email.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control", placeholder="Enter strong password") }}
+            {% if form.password.errors %}
+                <div class="error-messages">
+                    {% for error in form.password.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <small class="form-help">Minimum 12 characters with uppercase, lowercase, digit, and special character</small>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+        </div>
+    </form>
+
+    <div class="form-footer">
+        <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+    </div>
+
+    <div class="security-notice">
+        <h3>🔒 Security Features</h3>
+        <ul>
+            <li>✓ Password hashed with PBKDF2-SHA256</li>
+            <li>✓ CSRF protection enabled</li>
+            <li>✓ Input validation on server-side</li>
+            <li>✓ XSS protection via auto-escaping</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

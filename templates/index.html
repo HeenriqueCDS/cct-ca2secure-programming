@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Globex Secure App{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to Globex Secure Application</h1>
+    <p class="lead">A demonstration of secure web development practices</p>
+    
+    {% if not current_user.is_authenticated %}
+    <div class="cta-buttons">
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="features">
+    <h2>Security Features Implemented</h2>
+    
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🔐 Secure Authentication</h3>
+            <ul>
+                <li>PBKDF2-SHA256 password hashing</li>
+                <li>Account lockout after failed attempts</li>
+                <li>Session management with secure cookies</li>
+                <li>Session regeneration to prevent fixation</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>🛡️ Vulnerability Protection</h3>
+            <ul>
+                <li>SQL Injection prevention (parameterized queries)</li>
+                <li>XSS protection (auto-escaping templates)</li>
+                <li>CSRF protection (tokens on all forms)</li>
+                <li>Clickjacking prevention (X-Frame-Options)</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>✅ Input Validation</h3>
+            <ul>
+                <li>Server-side validation for all inputs</li>
+                <li>Whitelist-based username validation</li>
+                <li>Strong password requirements</li>
+                <li>Email format validation</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>🔒 Data Encryption</h3>
+            <ul>
+                <li>Fernet encryption for sensitive data</li>
+                <li>AES-128-CBC with HMAC authentication</li>
+                <li>Encrypted data at rest</li>
+                <li>Secure key management</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>📋 Security Headers</h3>
+            <ul>
+                <li>Content-Security-Policy</li>
+                <li>Strict-Transport-Security (HSTS)</li>
+                <li>X-Content-Type-Options</li>
+                <li>X-Frame-Options</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>📊 Security Monitoring</h3>
+            <ul>
+                <li>Comprehensive security logging</li>
+                <li>Failed login attempt tracking</li>
+                <li>Request logging with IP addresses</li>
+                <li>Anomaly detection ready</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="info-section">
+    <h2>About This Project</h2>
+    <p>This application was developed as part of the Secure Programming and Scripting CA2 assignment at CCT College Dublin. It demonstrates industry-standard security practices for web application development.</p>
+    
+    <h3>Technologies Used</h3>
+    <ul>
+        <li><strong>Flask:</strong> Lightweight Python web framework</li>
+        <li><strong>Flask-Login:</strong> User session management</li>
+        <li><strong>Flask-WTF:</strong> Form handling with CSRF protection</li>
+        <li><strong>SQLAlchemy:</strong> ORM with parameterized queries</li>
+        <li><strong>Werkzeug:</strong> PBKDF2 password hashing</li>
+        <li><strong>Cryptography:</strong> Fernet encryption for sensitive data</li>
+    </ul>
+</div>
+{% endblock %}

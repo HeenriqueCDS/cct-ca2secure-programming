@@ -1,0 +1,45 @@
+services:
+  web:
+    build: .
+    container_name: globex-secure-app
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env.docker
+    environment:
+      # Database Configuration
+      - DATABASE_URL=sqlite:////app/data/secure_app.db
+      
+      # Session Configuration
+      - SESSION_LIFETIME_MINUTES=30
+      
+      # Security Settings
+      - MAX_LOGIN_ATTEMPTS=5
+      - ACCOUNT_LOCKOUT_DURATION=300
+      
+      # Flask Configuration
+      - FLASK_APP=app.py
+      - FLASK_ENV=production
+    volumes:
+      # Persist database and logs
+      - app-data:/app/data
+      - app-logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5000', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  app-data:
+    driver: local
+  app-logs:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

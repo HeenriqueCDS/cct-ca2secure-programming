@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Globex Secure App{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Login</h1>
+    <p>Access your secure account</p>
+
+    <form method="POST" action="{{ url_for('login') }}" class="secure-form">
+        {{ form.hidden_tag() }}  {# CSRF Token - Critical for security #}
+        
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(class="form-control", placeholder="Enter username", autocomplete="username") }}
+            {% if form.username.errors %}
+                <div class="error-messages">
+                    {% for error in form.username.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control", placeholder="Enter password", autocomplete="current-password") }}
+            {% if form.password.errors %}
+                <div class="error-messages">
+                    {% for error in form.password.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+        </div>
+    </form>
+
+    <div class="form-footer">
+        <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+    </div>
+
+    <div class="security-notice">
+        <h3>🔒 Security Features</h3>
+        <ul>
+            <li>✓ Account lockout after 5 failed attempts</li>
+            <li>✓ Session regeneration on login</li>
+            <li>✓ Secure session cookies (HttpOnly, Secure)</li>
+            <li>✓ CSRF protection enabled</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

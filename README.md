@@ -398,7 +398,7 @@ This project is created for educational purposes as part of CCT College Dublin c
 
 ## 👨‍💻 Author
 
-**Student:** [Your Name]  
+**Student:** Henrique
 **Module:** Secure Programming and Scripting  
 **Institution:** CCT College Dublin  
 **Date:** November 2025

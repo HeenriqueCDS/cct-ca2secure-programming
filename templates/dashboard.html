@@ -49,14 +49,14 @@
         {% else %}
         <div class="empty-state">
             <p>No encrypted data stored yet.</p>
-            <a href="{{ url_for('add_sensitive_data') }}" class="btn btn-primary">Add Sensitive Data</a>
+            <a href="{{ url_for('routes.add_sensitive_data') }}" class="btn btn-primary">Add Sensitive Data</a>
         </div>
         {% endif %}
     </div>
 
     <div class="actions">
-        <a href="{{ url_for('add_sensitive_data') }}" class="btn btn-primary">Add New Data</a>
-        <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+        <a href="{{ url_for('routes.add_sensitive_data') }}" class="btn btn-primary">Add New Data</a>
+        <a href="{{ url_for('routes.logout') }}" class="btn btn-secondary">Logout</a>
     </div>
 </div>
 {% endblock %}

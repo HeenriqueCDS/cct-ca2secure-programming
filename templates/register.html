@@ -7,7 +7,7 @@
     <h1>Create Account</h1>
     <p>Register for a secure account with Globex</p>
 
-    <form method="POST" action="{{ url_for('register') }}" class="secure-form">
+    <form method="POST" action="{{ url_for('routes.register') }}" class="secure-form">
         {{ form.hidden_tag() }}  {# CSRF Token - Critical for security #}
         
         <div class="form-group">
@@ -54,7 +54,7 @@
     </form>
 
     <div class="form-footer">
-        <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        <p>Already have an account? <a href="{{ url_for('routes.login') }}">Login here</a></p>
     </div>
 
     <div class="security-notice">
